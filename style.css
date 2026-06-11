@@ -1,0 +1,336 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    background:linear-gradient(
+        135deg,
+        #ffb6d9 0%,
+        #ffd6ea 30%,
+        #d8eaff 70%,
+        #a8d8ff 100%
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    padding:20px;
+}
+
+/* Glow Pink */
+body::before{
+    content:"";
+    position:fixed;
+
+    width:500px;
+    height:500px;
+
+    background:#ff8fc7;
+
+    border-radius:50%;
+    filter:blur(180px);
+
+    top:-150px;
+    left:-150px;
+
+    z-index:-2;
+}
+
+/* Glow Biru */
+body::after{
+    content:"";
+    position:fixed;
+
+    width:500px;
+    height:500px;
+
+    background:#7fc9ff;
+
+    border-radius:50%;
+    filter:blur(180px);
+
+    bottom:-150px;
+    right:-150px;
+
+    z-index:-2;
+}
+
+/* ========================= */
+/* LANDING PAGE */
+/* ========================= */
+
+#landing{
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:20px;
+}
+
+.landing-content{
+    max-width:500px;
+}
+
+.landing-content h1{
+    color:white;
+    font-size:3rem;
+    margin-bottom:15px;
+
+    text-shadow:
+    0 4px 15px rgba(0,0,0,.15);
+}
+
+.landing-content p{
+    color:white;
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+#openBtn{
+    border:none;
+    outline:none;
+
+    padding:16px 40px;
+
+    border-radius:999px;
+
+    background:white;
+    color:#ff5fa2;
+
+    font-size:18px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.12);
+}
+
+#openBtn:hover{
+    transform:scale(1.08);
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+#content{
+    display:none;
+
+    width:100%;
+    min-height:100vh;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:30px 15px;
+}
+
+/* ========================= */
+/* CARD */
+/* ========================= */
+
+.card{
+    width:100%;
+    max-width:700px;
+
+    margin:20px auto;
+
+    background:rgba(255,255,255,.9);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.12);
+
+    animation:fadeUp 1s ease;
+
+    z-index:10;
+}
+
+.card h1{
+    color:#ff5fa2;
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+.card img{
+    width:min(280px,80vw);
+    height:min(280px,80vw);
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    border:5px solid #ffd6ea;
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+}
+
+/* ========================= */
+/* MESSAGE */
+/* ========================= */
+
+.message{
+    color:#444;
+    font-size:18px;
+    line-height:1.9;
+}
+
+.message p{
+    margin-bottom:15px;
+}
+
+.closing{
+    color:#ff5fa2;
+    font-size:22px;
+    font-weight:600;
+}
+
+/* ========================= */
+/* FLOWERS */
+/* ========================= */
+
+.flower{
+    position:absolute;
+
+    top:-50px;
+
+    pointer-events:none;
+    user-select:none;
+
+    animation-name:fall;
+    animation-timing-function:linear;
+    animation-fill-mode:forwards;
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+@keyframes fall{
+
+    from{
+        transform:
+        translateY(-50px)
+        rotate(0deg);
+    }
+
+    to{
+        transform:
+        translateY(120vh)
+        rotate(360deg);
+    }
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media (max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .landing-content h1{
+        font-size:2.2rem;
+    }
+
+    .landing-content p{
+        font-size:1rem;
+    }
+
+    .card{
+        padding:25px 20px;
+        border-radius:25px;
+    }
+
+    .card h1{
+        font-size:1.7rem;
+    }
+
+    .message{
+        font-size:16px;
+        line-height:1.8;
+    }
+
+    .closing{
+        font-size:20px;
+    }
+
+    #openBtn{
+        width:100%;
+        max-width:260px;
+    }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width:480px){
+
+    .landing-content h1{
+        font-size:1.8rem;
+    }
+
+    .card{
+        padding:20px 15px;
+    }
+
+    .card h1{
+        font-size:1.5rem;
+    }
+
+    .message{
+        font-size:15px;
+    }
+
+    .closing{
+        font-size:18px;
+    }
+
+    .card img{
+        width:min(230px,85vw);
+        height:min(230px,85vw);
+    }
+}
